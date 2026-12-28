@@ -18,6 +18,7 @@
     "test:watch": "vitest"
   },
   "overrides": {
+    "readdir-glob": "3.0.0",
     "rolldown": "1.2.1",
     "shell-quote": ">=1.11.0",
     "cross-spawn": "7.1.2"
