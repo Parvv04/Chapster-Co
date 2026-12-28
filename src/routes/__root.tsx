@@ -8,11 +8,10 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { Toaster } from "../components/ui/sonner";
-import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
   return (
@@ -39,9 +38,6 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
-  useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -83,10 +79,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Chapster & Co. — lend and borrow books with readers near you" },
-      { name: "description", content: "Chapster & Co. is a community for book readers to lend and borrow books nearby. Take our short survey and help shape it." },
+      {
+        name: "description",
+        content:
+          "Chapster & Co. is a community for book readers to lend and borrow books nearby. Take our short survey and help shape it.",
+      },
       { name: "author", content: "Chapster & Co." },
-      { property: "og:title", content: "Chapster & Co. — lend and borrow books with readers near you" },
-      { property: "og:description", content: "Chapster & Co. is a community for book readers to lend and borrow books nearby. Take our short survey and help shape it." },
+      {
+        property: "og:title",
+        content: "Chapster & Co. — lend and borrow books with readers near you",
+      },
+      {
+        property: "og:description",
+        content:
+          "Chapster & Co. is a community for book readers to lend and borrow books nearby. Take our short survey and help shape it.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
