@@ -1,18 +1,12 @@
 import { defineConfig } from "drizzle-kit";
 
+// Only commands that connect to the database (such as `migrate`) need this. `generate` works from
+// the schema files alone, and Netlify runs it without the direct connection string.
 const databaseUrl = process.env["DATABASE_URL_DIRECT"];
-
-if (!databaseUrl) {
-  throw new Error(
-    "Missing DATABASE_URL_DIRECT. Set it to the direct PostgreSQL connection string for migrations.",
-  );
-}
 
 export default defineConfig({
   dialect: "postgresql",
   schema: "./drizzle/schema.ts",
   out: "./drizzle/migrations",
-  dbCredentials: {
-    url: databaseUrl,
-  },
+  ...(databaseUrl ? { dbCredentials: { url: databaseUrl } } : {}),
 });
